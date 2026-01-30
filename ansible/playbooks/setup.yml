@@ -1,0 +1,9 @@
+- name: Setup EC2 with Docker, K3s and Nginx
+  hosts: ec2
+  become: true
+
+  roles:
+    - common
+    - docker
+    - k3s
+    - nginx
