@@ -1,0 +1,28 @@
+stages:
+  - validate
+  - security
+  - plan
+  - deploy
+
+validate:
+  stage: validate
+  script:
+    - terraform init
+    - terraform validate
+
+security_scan:
+  stage: security
+  image: aquasec/tfsec
+  script:
+    - tfsec .
+
+plan:
+  stage: plan
+  script:
+    - terraform plan
+
+deploy:
+  stage: deploy
+  script:
+    - terraform apply -auto-approve
+  when: manual
